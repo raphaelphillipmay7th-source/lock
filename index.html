@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Timer</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    .timer {
+        font-size: 3rem;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .done-btn {
+        display: none;
+        padding: 12px 24px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 25px;
+        background: #ff4b5c;
+        color: white;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .done-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 15px rgba(255, 75, 92, 0.8);
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="timer" id="timer">Loading...</div>
+    <button class="done-btn" id="doneBtn">Click Here</button>
+</div>
+
+<script>
+    // SET TARGET DATE HERE
+    const targetDate = new Date("April 27, 2026 00:00:00").getTime();
+
+    const timerEl = document.getElementById("timer");
+    const doneBtn = document.getElementById("doneBtn");
+
+    const interval = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+            clearInterval(interval);
+            timerEl.innerHTML = "Time's Up!";
+            doneBtn.style.display = "inline-block";
+            return;
+        }
+
+        const hours = Math.floor((distance / (1000 * 60 * 60)));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        timerEl.innerHTML = `${hours}h ${minutes}m ${seconds}s`;
+
+    }, 1000);
+
+    // BUTTON CLICK (replace link later)
+    doneBtn.addEventListener("click", () => {
+        window.location.href = "https://raphaelphillipmay7th-source.github.io/cake2/";
+    });
+</script>
+
+</body>
+</html>
